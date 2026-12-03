@@ -1,0 +1,16 @@
+# Web 框架与服务器
+fastapi
+uvicorn[standard]
+pydantic
+
+# 模型调用（走百炼 OpenAI 兼容接口）
+openai
+
+# 向量检索 + 中文关键词检索（混合检索）
+chromadb
+jieba
+rank_bm25
+
+# 配置与文档解析
+python-dotenv
+pymupdf

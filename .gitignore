@@ -1,0 +1,27 @@
+# 密钥
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 运行时生成的数据（向量库与会话库，可用脚本重建，不入库）
+data/chroma/
+data/app.db
+data/bm25_index.pkl
+
+# 前端
+node_modules/
+dist/
+.vite/
+
+# IDE
+.idea/
+.vscode/
+
+# 系统
+.DS_Store
+Thumbs.db
