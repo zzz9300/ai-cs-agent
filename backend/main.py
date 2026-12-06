@@ -1,16 +1,13 @@
-import base64
 import json
-import os
 import re
-import secrets
 import uuid
 from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -44,28 +41,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "")
-
-
-@app.middleware("http")
-async def demo_auth(request: Request, call_next):
-    if DEMO_PASSWORD:
-        header = request.headers.get("Authorization", "")
-        ok = False
-        if header.startswith("Basic "):
-            try:
-                _, _, pwd = base64.b64decode(header[6:]).decode().partition(":")
-                ok = secrets.compare_digest(pwd, DEMO_PASSWORD)
-            except Exception:
-                ok = False
-        if not ok:
-            return JSONResponse(
-                {"detail": "需要演示密码"},
-                status_code=401,
-                headers={"WWW-Authenticate": 'Basic realm="cs-agent-demo"'},
-            )
-    return await call_next(request)
 
 
 class ChatIn(BaseModel):
